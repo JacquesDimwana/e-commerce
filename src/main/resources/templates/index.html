@@ -6,92 +6,119 @@
     <!-- HERO -->
     <section class="snk-hero">
         <div class="container py-5">
-            <div class="row align-items-center">
+            <div class="row align-items-center g-4">
 
-                <div class="col-md-6">
+                <!-- Texte Hero -->
+                <div class="col-md-6 snk-reveal">
+                    <p class="snk-hero-kicker">SnkHouse / Sneakers premium</p>
+
                     <h1 class="snk-hero-title">
                         Retrouve tes <br>
-                        <strong> Paires du moment </strong>
+                        <strong>Paires du moment</strong>
                     </h1>
-                    <p class="snk-hero-subtext">Rapport Qualité / Prix — SnkHouse</p>
-                    <button class="btn bouton-hero  mt-3">
-                        VOIR LES NOUVEAUTÉS
-                    </button>
+
+                    <p class="snk-hero-subtext">
+                        Les meilleures paires sélectionnées pour toi. Drops exclusifs, classiques et nouveautés.
+                    </p>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <a href="/produits" class="btn bouton-hero">
+                            Voir les nouveautés
+                        </a>
+                        <a href="/produits" class="btn bouton-hero-outline">
+                            Explorer la collection
+                        </a>
+                    </div>
                 </div>
 
-                <div class="col-md-6 text-center">
+                <!-- Image Hero -->
+                <div class="col-md-6 d-flex justify-content-center snk-reveal">
                     <div class="snk-hero-image">
-                        <img th:src="@{/img/imageDeFond/nikeMoca.jpg}" alt="Sneaker Image" class="snk-hero-img">
+                        <img th:src="@{/img/imageDeFond/nikeMoca.jpg}"
+                             alt="Sneaker Hero"
+                             class="snk-hero-img">
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
-    <!-- bande noir -->
+
+    <!-- Ligne entre hero et bande -->
     <div class="snk-separator-top"></div>
 
-    <!-- BANDE D'ANNONCE SOUS LE HERO -->
-    <div class="snk-hero-banner text-center">
-         Nouveauté — sneaker homme, femme et enfant
+    <!-- BANDE SOUS LE HERO (style différent de celle du haut) -->
+    <div class="snk-hero-banner snk-reveal">
+        <div class="container d-flex justify-content-center gap-3 flex-wrap">
+            <span><i class="bi bi-stars"></i> Nouveautés homme, femme, enfant</span>
+            <span class="snk-dot">•</span>
+            <span><i class="bi bi-truck"></i> Livraison rapide 48h</span>
+            <span class="snk-dot">•</span>
+            <span><i class="bi bi-shield-check"></i> Paiement sécurisé</span>
+        </div>
     </div>
-    <!-- bande noir -->
+
     <div class="snk-separator-top"></div>
-
-
 
     <!-- PRODUITS -->
-    <section class="container py-4">
-        <h2 class="text-white mb-4">Nos paires du moment</h2>
+    <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 snk-reveal">
+            <h2 class="snk-section-title mb-0">Nos paires du moment</h2>
+            <a href="/produits" class="snk-link-small">Tout voir</a>
+        </div>
 
         <div class="row gy-4">
 
             <!-- PRODUIT 1 -->
-            <div class="col-6 col-md-3">
-                <div class="snk-product-card">
+            <div class="col-6 col-md-3 snk-reveal">
+                <article class="snk-product-card">
+                    <div class="snk-product-badge">Nouveau</div>
                     <div class="snk-product-img">
-                        <img th:src="@{/img/imageDeFond/asicsxSneakmart.webp}" alt="asicsXSneakmart">
+                        <img th:src="@{/img/imageDeFond/asicsxSneakmart.webp}" alt="Asics x Sneakmart">
                     </div>
-                    <h5 class="snk-product-name">asicsXSneakmart</h5>
+                    <h5 class="snk-product-name">Asics x Sneakmart</h5>
                     <p class="snk-product-price">430€</p>
-                    <button class="btn snk-btn-secondary w-100">AJOUTER AU PANIER</button>
-                </div>
+                    <button class="btn snk-btn-secondary w-100">Ajouter au panier</button>
+                </article>
             </div>
 
             <!-- PRODUIT 2 -->
-            <div class="col-6 col-md-3">
-                <div class="snk-product-card">
+            <div class="col-6 col-md-3 snk-reveal">
+                <article class="snk-product-card">
+                    <div class="snk-product-badge snk-badge-hot">Populaire</div>
                     <div class="snk-product-img">
                         <img th:src="@{/img/produits/airmax.png}" alt="Nike Air Max 90">
                     </div>
                     <h5 class="snk-product-name">Nike Air Max 90</h5>
-                    <p class="snk-product-price">129 €</p>
-                    <button class="btn snk-btn-secondary w-100">AJOUTER AU PANIER</button>
-                </div>
+                    <p class="snk-product-price">129€</p>
+                    <button class="btn snk-btn-secondary w-100">Ajouter au panier</button>
+                </article>
             </div>
 
-            <!-- PRODUIT 3 -->
-            <div class="col-6 col-md-3">
-                <div class="snk-product-card">
+            <!-- PRODUIT 1 -->
+            <div class="col-6 col-md-3 snk-reveal">
+                <article class="snk-product-card">
+                    <div class="snk-product-badge">Nouveau</div>
                     <div class="snk-product-img">
-                        <img th:src="@{/img/produits/dunklow.png}" alt="Nike Dunk Low Panda">
+                        <img th:src="@{/img/imageDeFond/asicsxSneakmart.webp}" alt="Asics x Sneakmart">
                     </div>
-                    <h5 class="snk-product-name">Nike Dunk Low Panda</h5>
-                    <p class="snk-product-price">119 €</p>
-                    <button class="btn snk-btn-secondary w-100">AJOUTER AU PANIER</button>
-                </div>
+                    <h5 class="snk-product-name">Asics x Sneakmart</h5>
+                    <p class="snk-product-price">430€</p>
+                    <button class="btn snk-btn-secondary w-100">Ajouter au panier</button>
+                </article>
             </div>
 
-            <!-- PRODUIT 4 -->
-            <div class="col-6 col-md-3">
-                <div class="snk-product-card">
+            <!-- PRODUIT 1 -->
+            <div class="col-6 col-md-3 snk-reveal">
+                <article class="snk-product-card">
+                    <div class="snk-product-badge">Nouveau</div>
                     <div class="snk-product-img">
-                        <img th:src="@{/img/produits/jordan4.png}" alt="Jordan 4 Fire Red">
+                        <img th:src="@{/img/imageDeFond/asicsxSneakmart.webp}" alt="Asics x Sneakmart">
                     </div>
-                    <h5 class="snk-product-name">Jordan 4 Fire Red</h5>
-                    <p class="snk-product-price">220 €</p>
-                    <button class="btn snk-btn-secondary w-100">AJOUTER AU PANIER</button>
-                </div>
+                    <h5 class="snk-product-name">Asics x Sneakmart</h5>
+                    <p class="snk-product-price">430€</p>
+                    <button class="btn snk-btn-secondary w-100">Ajouter au panier</button>
+                </article>
             </div>
 
         </div>

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org" th:fragment="html">
 <head>
-
     <meta charset="UTF-8">
-    <title  th:text="${title} ?: 'SnkHouse'">SnkHouse</title>
+
+    <!-- Titre dynamique Thymeleaf -->
+    <title th:text="${title} ?: 'SnkHouse'">SnkHouse</title>
+
+    <!-- Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Icons -->
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <!-- Ton CSS -->
@@ -17,28 +21,30 @@
 
 <body class="snk-body">
 
-
-<!-- HEADER vient ici -->
+<!-- HEADER commun (fragment) -->
 <header th:replace="fragments/fragments :: header"></header>
-<!-- BANDE D'ANNONCE -->
-<div class="snk-top-banner text-center">
-    🎉 Bienvenue sur SnkHouse — Paiement en 4x disponible 💳
+
+<!-- BANDE D'ANNONCE DU HAUT (visible partout) -->
+<div class="snk-top-banner">
+    <div class="container d-flex justify-content-center align-items-center gap-2">
+        <i class="bi bi-lightning-charge-fill"></i>
+        <span>Bienvenue sur SnkHouse — Paiement en 4x disponible</span>
+        <i class="bi bi-credit-card-2-front-fill"></i>
+    </div>
 </div>
 
-<!-- PETITE LIGNE SOUS LA BANDE DU HAUT -->
+<!-- Petite ligne fine sous la bannière -->
 <div class="snk-separator-top"></div>
-
 
 <!-- CONTENU des pages -->
 <main>
     <div th:replace="::content"></div>
-
-
 </main>
 
-
-<!-- FOOTER -->
+<!-- FOOTER commun (fragment) -->
 <footer th:replace="fragments/fragments :: footer"></footer>
 
+<!-- JS léger pour animations au scroll -->
+<script th:src="@{/js/scroll-anim.js}"></script>
 </body>
 </html>

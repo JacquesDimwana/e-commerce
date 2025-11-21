@@ -2,254 +2,231 @@
 /* =========================   STYLE GLOBAL (BODY)  ======================== */
 /* ========================================================================= */
 
+/* Fond global du site + couleur de texte principale */
 body.snk-body {
-    background: #ffffff;     /* Couleur de fond du site (noir foncé) */
-    color: #000000;         /* Couleur de texte par défaut */
-    font-family: Arial, sans-serif;  /* Police principale du site */
+    background: #f9f4ef;       /* Blanc cassé premium (look luxe) */
+    color: #2e2e2e;            /* Gris foncé lisible */
+    font-family: 'Inter', Arial, sans-serif; /* Police moderne */
 }
 
 /* ========================================================================= */
-/* ==============================   HEADER   ================================ */
+/* ===============================   HEADER   =============================== */
 /* ========================================================================= */
-/* BANDE SOUS LE HEADER */
-.snk-top-banner {
-    background: rgb(255, 255, 255);   /*  Couleur de la bande (modifiable) */
-    color: #000000;          /* Couleur du texte */
-    padding: 35px 0;       /* Hauteur de la bande */
-    font-size: 25px;       /* Taille du texte */
-    font-weight: 600;      /* Texte plus prononcé */
-    letter-spacing: 1px;   /* Espacement moderne */
-    text-transform: uppercase; /* Style moderne */
-}
-/* ligne sous la bande du header */
-.snk-separator-top {
-    width: 100%;
-    height: 2px;
-    background: #222;
-}
 
-
-.snk-logo-text  {
-    color: #000000;
-}
+/* Conteneur principal du header */
 .snk-header {
-    background: #ffffff;                /* Couleur de fond du header */
-    border-bottom: 1px solid #000000;   /* Petite bordure en bas pour séparer du contenu */
+    background: #ffffff;           /* Header blanc premium */
+    border-bottom: 1px solid #e1d6cc; /* Fine ligne beige claire */
 }
 
+/* Texte du logo (SnkHouse) */
+.snk-logo-text  {
+    color: #5e3b2e;               /* Marron premium */
+    font-weight: 800;             /* Épais */
+    font-size: 22px;              /* Taille visible */
+}
+
+/* Liens du menu navigation */
 .snk-nav-link {
-    color: #000000;            /* Couleur des liens du menu */
-    text-decoration: none;  /* Supprime le soulignement */
-    font-weight: 500;       /* Met un poids moyen (un peu plus épais) */
+    color: #4a4a4a;               /* Gris foncé */
+    font-weight: 600;             /* Texte solide */
+    letter-spacing: .5px;         /* Style moderne */
 }
 
+/* Survol du menu */
 .snk-nav-link:hover {
-    color: white;           /* Couleur du lien au survol */
+    color: #5e3b2e;               /* Marron premium */
 }
 
 /* ========================================================================= */
-/* ==============================   HERO   ================================= */
+/* ===========================   BANDE DU HAUT   =========================== */
 /* ========================================================================= */
 
-/* Le cadre du hero */
-.snk-hero-image {
-    background: #ffffff;        /* Fond gris foncé */
-    height: 400px;           /* La hauteur du cadre (tu peux augmenter si tu veux) */
-    border-radius: 20px;     /* Coins arrondis */
-    overflow: hidden;        /* Empêche l’image de sortir du cadre */
-    display: flex;
-    justify-content: center;
-    align-items: center;     /* Centre l’image */
+/* Bande qui apparaît juste sous le header */
+.snk-top-banner {
+    background: #ffffff;          /* Bande blanche */
+    color: #5e3b2e;               /* Texte marron premium */
+    padding: 25px 0;              /* Hauteur */
+    font-size: 18px;              /* Taille du texte */
+    font-weight: 700;             /* Style fort */
+    text-transform: uppercase;    /* Style moderne */
+    letter-spacing: 1px;          /* Espacement texte */
 }
 
-/* L’image dans le hero */
-.snk-hero-img {
-    width: 100%;             /* L’image prend toute la largeur */
-    height: 100%;            /* L’image prend toute la hauteur */
-    object-fit: cover;       /* Ajuste l’image SANS la déformer */
+/* Ligne fine sous la bande */
+.snk-separator-top {
+    height: 2px;
+    width: 100%;
+    background: #e8d8c8;          /* Beige clair */
 }
 
+/* ========================================================================= */
+/* ===============================   HERO   ================================ */
+/* ========================================================================= */
 
+/* Bloc global du hero */
 .snk-hero {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(80, 45, 24, 0.7) 100%); /* Dégradé noir */
-    padding: 60px 0;   /* Espace top + bottom */
+    background: linear-gradient(180deg, #ffffff 0%, #f2e8df 100%); /* Dégradé beige */
+    padding: 60px 0;               /* Large espace */
 }
 
+/* Titre principal du Hero */
 .snk-hero-title {
-    font-size: 40px;    /* Taille du titre principal */
-    font-weight: bold;  /* Titre en gras */
-    color: #000000;      /* Le slogan*/
+    font-size: 45px;               /* Grand titre premium */
+    font-weight: 900;              /* Très épais */
+    color: #3b2a21;                /* Marron foncé */
 }
 
-.snk-hero-subtext{
-    font-size: 15px;
-    font-weight: bold;
+/* Texte sous le titre */
+.snk-hero-subtext {
+    font-size: 16px;
+    color: #7a5e47;                /* Beige foncé */
+    font-weight: 600;
+}
+
+/* Bouton principal du hero */
+.bouton-hero {
+    background: #8b5d3b;           /* Marron brun */
     color: white;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    transition: 0.25s;             /* Animations douces */
 }
 
-.ext-white mb{
-    color: white;
+/* Hover du bouton */
+.bouton-hero:hover {
+    background: #5e3b2e;           /* Marron foncé */
+    transform: translateY(-2px);
 }
 
-/* Conteneur de l'image dans le hero */
+/* Cadre contenant l’image du hero */
 .snk-hero-image {
-    background: #222;             /* Fond gris foncé derrière l'image */
-    height: 300px;               /* Hauteur du bloc image */
-    width: 110%;
-    border-radius: 20px;          /* Coins arrondis */
-    display: flex;                /* Centre verticalement et horizontalement */
+    background: #f2e8df;           /* Beige doux */
+    height: 350px;
+    width: 100%;
+    border-radius: 25px;           /* Bords arrondis premium */
+    overflow: hidden;              /* Coupe ce qui dépasse */
+    display: flex;
     justify-content: center;
     align-items: center;
 }
 
-
-/* ========================================================================= */
-/* ==============================    body    =============================== */
-/* ========================================================================= */
-
-body.snk-body {
-    background: #ffffff;
+/* Image du hero */
+.snk-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* Rentre dans le cadre proprement */
 }
+
+/* ========================================================================= */
+/* ===========================   BANDE SOUS HERO   ========================= */
+/* ========================================================================= */
+
+/* Bande d’annonce sous le hero */
 .snk-hero-banner {
-    background: rgb(255, 255, 255);   /* Couleur personnalisable */
-    color: #7e4444;
-    padding: 30px 0;
-    font-size: 30px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-.snk-hero-2banner {
-    background: rgb(0, 0, 0);   /* Couleur personnalisable */
-    color: #ffffff;
-    padding: 1px 0;
-    font-size: 30px;
-    font-weight: 600;
+    background: #ffffff;
+    color: #8b5d3b;                /* Marron doux */
+    padding: 25px 0;
+    font-size: 18px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-/* ======= CARTE PRODUIT MODERNE ======= */
+/* ========================================================================= */
+/* ================================ PRODUITS =============================== */
+/* ========================================================================= */
+
+/* Titre section produits */
+.snk-section-title {
+    font-size: 26px;
+    font-weight: 900;              /* Très visible */
+    color: #3b2a21;                /* Marron sombre */
+}
+
+/* Carte d’un produit */
 .snk-product-card {
-    background: rgb(255, 255, 255);
-    border-radius: 12px;
+    background: #ffffff;
+    border-radius: 16px;
     padding: 12px;
     text-align: center;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
     cursor: pointer;
+    border: 1px solid #e8d8c8;     /* Border beige premium */
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
-/* Effet hover (JD Sport / Foot Locker) */
+/* Animation au survol */
 .snk-product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgb(22, 19, 19);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(94, 59, 46, 0.18); /* Ombre marron douce */
 }
 
-/* Image */
+/* Bloc image produit */
 .snk-product-img {
-    background: #101010;
+    background: #f4ebe4;           /* Beige clair */
     height: 200px;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Style de l’image */
+/* Image dans la carte produit */
 .snk-product-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform .3s ease;
 }
 
-/* Zoom de l’image au survol */
+/* Zoom au hover */
 .snk-product-card:hover .snk-product-img img {
-    transform: scale(1.1);
+    transform: scale(1.10);
 }
 
-/* Texte */
+/* Nom du produit */
 .snk-product-name {
-    color: white;
+    color: #3b2a21;
+    font-weight: 700;
     margin-top: 10px;
-    font-size: 16px;
-    font-weight: 600;
 }
 
+/* Prix du produit */
 .snk-product-price {
-    color: #bbb;
+    color: #8b5d3b;
+    font-weight: 700;
     margin-bottom: 10px;
 }
 
-
-
-
 /* ========================================================================= */
-/* ==============================  PRODUITS  =============================== */
+/* ================================ FOOTER ================================ */
 /* ========================================================================= */
-
-/* Conteneur global d’un produit */
-.snk-product {
-    background: #ffffff;  /* Fond gris foncé */
-    border-radius: 12px;  /* Coins arrondis */
-    padding: 10px;        /* Espace interne */
-}
-
-/* Bloc contenant l’image d’un produit */
-.snk-product-img {
-    background: #222;                /* Fond plus clair derrière l’image */
-    height: 150px;                   /* Hauteur du bloc image produit */
-    border-radius: 10px;             /* Coins arrondis */
-    display: flex;                   /* Centre l'image */
-    align-items: center;
-    justify-content: center;
-}
-
-/* Bouton principal (ex: ajouter au panier) */
-.bouton-hero {
-    background: rgba(80, 45, 24, 0.7);   /* Fond blanc */
-    color: #000000;        /* Texte noir */
-    font-weight: bold;   /* Texte en gras */
-}
-
-/* Bouton secondaire (optionnel) */
-.bouton-produit {
-    background: rgba(80, 45, 24, 0.7);    /* Fond gris */
-    color: #000000;        /* Texte blanc */
-}
-
-/* ========================================================================= */
-/* ==============================   FOOTER   =============================== */
-/* ========================================================================= */
-.snk-footer {
-    background: #ffffff;          /* Noir pur */
-    border-top: 1px solid #ffffff; /* Ligne fine moderne */
-}
 
 .snk-footer {
-    border-top: 1px solid #ffffff;  /* Petite ligne en haut du footer */
-    background: #ffffff;            /* Fond noir foncé */
+    background: #ffffff;
+    border-top: 2px solid #e8d8c8; /* Ligne beige premium */
+    padding: 40px 0;
 }
 
-/* Liens dans le footer */
+/* Liens du footer */
 .snk-footer-link {
-    color: #754545;   /* Gris clair */
+    color: #8b5d3b;
+    font-weight: 600;
 }
 
-/* Effet au survol */
 .snk-footer-link:hover {
-    color: #754545;  /* Devient blanc */
+    color: #3b2a21;                /* Marron foncé */
 }
 
 /* ========================================================================= */
-/* ==============================   LOGO   ================================= */
+/* ================================ LOGO ================================== */
 /* ========================================================================= */
 
-/* Style du logo (dans le header) */
+/* Logo SnkHouse */
 .snk-logo-img {
-    height: 150px;    /* Taille du logo (tu peux réduire à 40px pour un header normal) */
-    width: auto;      /* Garde les proportions d’origine */
-    object-fit: contain; /* Ajuste l'image sans la déformer */
+    height: 55px;
+    object-fit: contain;
 }
-
