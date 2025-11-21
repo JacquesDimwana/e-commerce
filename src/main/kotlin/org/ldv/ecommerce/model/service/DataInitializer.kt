@@ -36,16 +36,16 @@ class DataInitializer(
         // === UTILISATEURS ===
         val user1 = Utilisateur(
             idUtilisateur = null,
-            nom = "Durand",
-            email = "durand@example.com",
-            mdp = passwordEncoder.encode("Durand123"), //  mot de passe hashé
+            nom = "Dims",
+            email = "dims@example.com",
+            mdp = passwordEncoder.encode("dims123"), //  mot de passe hashé
             role = roleClient
         )
 
         val admin = Utilisateur(
             idUtilisateur = null,
             nom = "Admin",
-            email = "admin@example.com",
+            email = "admin@gmail.com",
             mdp = passwordEncoder.encode("admin123"), // mot de passe hashé
             role = roleAdmin
         )

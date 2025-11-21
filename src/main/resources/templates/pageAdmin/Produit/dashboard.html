@@ -1,10 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Dashboard Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
 </head>
+
 <body>
+
+<!-- Navbar -->
+<div th:replace="fragments/fragments :: navbar"></div>
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">Espace Administrateur - SnkHouse</h1>
+
+    <!-- STATISTIQUES -->
+    <div class="row text-center mb-5">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Produits</h5>
+                    <p class="display-6" th:text="${nbProduits}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Utilisateurs</h5>
+                    <p class="display-6" th:text="${nbUtilisateurs}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Commandes</h5>
+                    <p class="display-6" th:text="${nbCommandes}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Avis</h5>
+                    <p class="display-6" th:text="${nbAvis}">0</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LIENS DE GESTION -->
+    <h2 class="mb-4">Gestion du site</h2>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <a href="/admin/produits" class="btn btn-primary w-100 p-3 fw-bold">
+                Gestion des Produits
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="/admin/utilisateurs" class="btn btn-dark w-100 p-3 fw-bold">
+                Gestion des Utilisateurs
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="/admin/commandes" class="btn btn-success w-100 p-3 fw-bold">
+                Gestion des Commandes
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="/admin/avis" class="btn btn-warning w-100 p-3 fw-bold">
+                Gestion des Avis
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
 
 </body>
 </html>

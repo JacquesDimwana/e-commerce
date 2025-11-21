@@ -6,8 +6,6 @@ import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
-import org.springframework.security.config.annotation.web.configurers.FormLoginConfigurer
-import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.security.web.SecurityFilterChain
@@ -16,54 +14,74 @@ import org.springframework.security.web.SecurityFilterChain
 @EnableMethodSecurity
 class SecurityConfig {
 
-    // Encodage des mots de passe
+    // --------------------------------------------------------
+    //  ENCODAGE DU MOT DE PASSE
+    // --------------------------------------------------------
     @Bean
     fun passwordEncoder(): PasswordEncoder = BCryptPasswordEncoder()
 
+
+    // --------------------------------------------------------
+    //  CONFIGURATION PRINCIPALE DE SPRING SECURITY
+    // --------------------------------------------------------
     @Bean
     fun filterChain(http: HttpSecurity): SecurityFilterChain {
 
         http
-            .csrf { it.disable() } // ⚠️ temporaire, à activer plus tard
+            // -------------------------------------------------
+            //  CSRF ACTIVÉ (OBLIGATOIRE POUR LES FORMULAIRES)
+            // -------------------------------------------------
+            // CSRF activé automatiquement (aucune configuration nécessaire)
 
-            .authorizeHttpRequests {
+            // -------------------------------------------------
+            //  GESTION DES AUTORISATIONS
+            // -------------------------------------------------
+            .authorizeHttpRequests { auth ->
 
-                // --- pages publiques ---
-                it.requestMatchers(
-                    "/",
-                    "/login",
-                    "/inscription",
-                    "/produits",
-                    "/contact",
-                    "/a-propos",
-                    "/rgpd",
-                    "/css/**",
-                    "/js/**",
-                    "/img/**"
-                ).permitAll()
+                // Pages accessibles sans être connecté
+                auth
+                    .requestMatchers(
+                        "/",
+                        "/login",
+                        "/inscription",
+                        "/produits",
+                        "/contact",
+                        "/a-propos",
+                        "/rgpd",
+                        "/css/**",
+                        "/js/**",
+                        "/img/**"
+                    ).permitAll()
 
-                // --- accès réservé aux admins ---
-                it.requestMatchers("/admin/**").hasRole("ADMIN")
+                    // Zone admin
+                    .requestMatchers("/admin/**").hasRole("ADMIN")
 
-                // --- accès réservé aux clients ---
-                it.requestMatchers("/client/**").hasRole("CLIENT")
+                    // Zone client
+                    .requestMatchers("/client/**").hasRole("CLIENT")
 
-                // --- tout le reste nécessite une connexion ---
-                it.anyRequest().authenticated()
+                    // Toute autre requête nécessite une authentification
+                    .anyRequest().authenticated()
             }
 
-            // --- configuration du login ---
-            .formLogin { form: FormLoginConfigurer<HttpSecurity?> ->
+
+            // -------------------------------------------------
+            //  FORMULAIRE DE LOGIN PERSONNALISÉ
+            // -------------------------------------------------
+            .formLogin { form ->
                 form
                     .loginPage("/login")
-                    .defaultSuccessUrl("/profil")
+                    .defaultSuccessUrl("/profil")   // après login, redirection selon rôle
                     .failureUrl("/login?error=true")
                     .permitAll()
             }
 
-            // --- configuration du logout ---
-            .logout { logout: LogoutConfigurer<HttpSecurity?> ->
-                logout.logoutUrl("/logout")
+
+            // -------------------------------------------------
+            //  LOGOUT
+            // -------------------------------------------------
+            .logout { logout ->
+                logout
+                    .logoutUrl("/logout")
                     .logoutSuccessUrl("/")
                     .permitAll()
             }
@@ -71,6 +89,10 @@ class SecurityConfig {
         return http.build()
     }
 
+
+    // --------------------------------------------------------
+    //  AUTHENTICATION MANAGER
+    // --------------------------------------------------------
     @Bean
     fun authenticationManager(config: AuthenticationConfiguration): AuthenticationManager {
         return config.authenticationManager
