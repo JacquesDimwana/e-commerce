@@ -7,35 +7,33 @@ import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
 
 @Controller
-@RequestMapping("/admin/produits")   // URL de base = /admin/produits
+@RequestMapping("/admin/produits")  // Toutes les pages produits admin commencent par /admin/produits
 class AdminProduitsController(
     private val produitDAO: ProduitDAO
 ) {
 
     /**
-     * LISTE DES PRODUITS
-     * URL : /admin/produits/list
+     * PAGE PRINCIPALE LISTE PRODUITS ADMIN
+     * URL : /admin/produits
      */
-    @GetMapping("/list")
-    fun list(model: Model): String {
+    @GetMapping("")
+    fun index(model: Model): String {
+        val produits = produitDAO.findAll()
+        model.addAttribute("produits", produits)
 
-        // On envoie la liste des produits
-        model.addAttribute("produits", produitDAO.findAll())
-
-        // templates/produit/list.html
-        return "produit/list"
+        // Affiche : templates/pageAdmin/Produit/index.html
+        return "pageAdmin/Produit/index"
     }
 
 
     /**
-     * FORMULAIRE DE CREATION
+     * FORMULAIRE AJOUT
+     * URL : /admin/produits/create
      */
     @GetMapping("/create")
     fun createForm(model: Model): String {
 
-        // Produit vide pour le formulaire
-        model.addAttribute(
-            "produit",
+        model.addAttribute("produit",
             Produit(
                 idProduit = null,
                 nom = "",
@@ -46,70 +44,73 @@ class AdminProduitsController(
             )
         )
 
-        return "produit/create"
+        return "pageAdmin/Produit/create"
     }
 
 
     /**
-     * TRAITEMENT DE CREATION
+     * TRAITEMENT AJOUT
+     * POST /admin/produits/create
      */
     @PostMapping("/create")
     fun create(@ModelAttribute produit: Produit): String {
 
         produitDAO.save(produit)
 
-        return "redirect:/admin/produits/list"
+        // Redirection vers liste
+        return "redirect:/admin/produits"
     }
 
 
     /**
-     * FORMULAIRE D'ÉDITION
+     * FORMULAIRE ÉDITION
+     * URL /admin/produits/edit/{id}
      */
     @GetMapping("/edit/{id}")
     fun editForm(@PathVariable id: Int, model: Model): String {
 
         val produit = produitDAO.findById(id).orElseThrow()
-
         model.addAttribute("produit", produit)
 
-        return "produit/edit"
+        return "pageAdmin/Produit/edit"
     }
 
 
     /**
-     * TRAITEMENT DE MODIFICATION
+     * TRAITEMENT MODIFICATION
      */
     @PostMapping("/edit/{id}")
     fun edit(@ModelAttribute produit: Produit): String {
 
         produitDAO.save(produit)
 
-        return "redirect:/admin/produits/list"
+        return "redirect:/admin/produits"
     }
 
 
     /**
      * SUPPRESSION
+     * URL : /admin/produits/delete/{id}
      */
     @GetMapping("/delete/{id}")
     fun delete(@PathVariable id: Int): String {
 
         produitDAO.deleteById(id)
 
-        return "redirect:/admin/produits/list"
+        return "redirect:/admin/produits"
     }
 
 
     /**
-     * PAGE DE DETAIL
+     * PAGE DETAILS PRODUIT
+     * URL : /admin/produits/show/{id}
      */
     @GetMapping("/show/{id}")
     fun show(@PathVariable id: Int, model: Model): String {
 
         val produit = produitDAO.findById(id).orElseThrow()
-
         model.addAttribute("produit", produit)
 
-        return "produit/show"
+        return "pageAdmin/Produit/show"
     }
 }

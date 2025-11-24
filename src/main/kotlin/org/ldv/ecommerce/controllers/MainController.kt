@@ -10,34 +10,23 @@ import org.springframework.web.bind.annotation.RequestParam
 internal class MainController {
 
     @GetMapping("/SnkHouse")
-    fun home(): String {
-        return "index"
-    }
+    fun home(): String = "index"
 
     @GetMapping("/a-propos")
-    fun aPropos(): String {
-        return "PagesVisiteur/a-propos"
-    }
+    fun aPropos(): String = "PagesVisiteur/a-propos"
 
     @GetMapping("/contact")
-    fun contact(): String {
-        return "PagesVisiteur/contact"
-    }
+    fun contact(): String = "PagesVisiteur/contact"
 
     @GetMapping("/inscription")
-    fun inscription(): String {
-        return "PagesVisiteur/inscription"
-    }
+    fun inscription(): String = "PagesVisiteur/inscription"
 
-    @GetMapping("/produits")
-    fun produits(): String {
-        return "PagesVisiteur/produits"
-    }
+    // ❌ SUPPRIMÉ : ce mapping faisait conflit avec /produits visiteur
+    // @GetMapping("/produits")
+    // fun produits(): String = "pageAdmin/Produit/index"
 
     @GetMapping("/rgpd")
-    fun rgpd(): String {
-        return "PagesVisiteur/rgpd"
-    }
+    fun rgpd(): String = "PagesVisiteur/rgpd"
 
     @GetMapping("/login")
     fun login(@RequestParam error: Boolean?, model: Model): String {
@@ -47,11 +36,9 @@ internal class MainController {
 
     @GetMapping("/profil")
     fun profil(authentication: Authentication): String {
-
         val roles = authentication.authorities.map { it.authority }
-
         return when {
-            "ROLE_ADMIN" in roles -> "redirect:/admin/dashboard"   // ✔️ corrigé
+            "ROLE_ADMIN" in roles -> "redirect:/admin/dashboard"
             "ROLE_CLIENT" in roles -> "pageClient/dashboard"
             else -> "redirect:/"
         }

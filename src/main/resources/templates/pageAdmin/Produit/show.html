@@ -1,72 +1,39 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-    <title>Détails du Produit</title>
+    <title>Détails du produit</title>
 
-    <!-- Bootstrap -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
 </head>
 
-<body class="p-4">
+<body class="bg-light">
+<div class="container mt-4">
 
-<h1 class="mb-4">🔍 Détails du Produit</h1>
+    <h1 class="mb-4">📄 Détails du produit</h1>
 
-<!--
-    "produit" est envoyé par le contrôleur :
-    model.addAttribute("produit", produit)
--->
+    <div class="card shadow-sm">
+        <div class="card-body">
 
-<div class="card shadow p-4 w-75">
+            <h3 th:text="${produit.nom}"></h3>
+            <h5 class="text-muted">
+                Marque : <span th:text="${produit.marque}"></span>
+            </h5>
 
-    <!-- NOM -->
-    <h2 th:text="${produit.nom}"></h2>
+            <p class="mt-3">
+                <strong>Description :</strong><br>
+                <span th:text="${produit.description}"></span>
+            </p>
 
-    <hr>
+            <p><strong>Prix :</strong> <span th:text="${produit.prix}"></span> €</p>
 
-    <!-- IMAGE -->
-    <div class="mb-3">
-        <label class="fw-bold">Image :</label><br>
-        <img th:src="${produit.lienImage}" alt="Image du produit"
-             class="img-fluid rounded" style="max-width: 300px;">
+            <p><strong>Stock :</strong> <span th:text="${produit.stock}"></span></p>
+
+            <a href="/admin/produits/list" class="btn btn-primary mt-3">Retour</a>
+        </div>
     </div>
 
-    <!-- PRIX -->
-    <p>
-        <span class="fw-bold">Prix :</span>
-        <span th:text="${produit.prix} + ' €'"></span>
-    </p>
-
-    <!-- STOCK -->
-    <p>
-        <span class="fw-bold">Stock disponible :</span>
-        <span th:text="${produit.stock}"></span>
-    </p>
-
-    <!-- DESCRIPTION -->
-    <p>
-        <span class="fw-bold">Description :</span><br>
-        <span th:text="${produit.description}"></span>
-    </p>
-
-    <hr>
-
-    <!-- BOUTONS -->
-    <a th:href="@{'/admin/produit/edit/' + ${produit.id}}" class="btn btn-primary">
-        ✏ Modifier
-    </a>
-
-    <a th:href="@{'/admin/produit/delete/' + ${produit.id}}"
-       class="btn btn-danger"
-       onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
-        🗑 Supprimer
-    </a>
-
-    <a href="/admin/produit" class="btn btn-secondary">🔙 Retour</a>
-
 </div>
-
 </body>
 </html>
