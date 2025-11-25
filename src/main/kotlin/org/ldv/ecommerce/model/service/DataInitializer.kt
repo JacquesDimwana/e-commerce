@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component
 @Component
 class DataInitializer(
     private val produitDAO: ProduitDAO,
-    private val imageDAO: ImageDAO,
     private val avisDAO: AvisDAO,
     private val utilisateurDAO: UtilisateurDAO,
     private val panierDAO: PanierDAO,
@@ -56,39 +55,51 @@ class DataInitializer(
         // === PRODUITS ===
         val p1 = Produit(
             idProduit = null,
-            nom = "nike air 90",
-            marque = "Nike",
-            description = "T-shirt confortable 100% coton",
-            prix = 19.99f,
-            stock = 50
+            nom = "ASICS GEL-NYC ",
+            marque = "Asics x Sneakmart",
+            description = "Collaboration",
+            prix = 430f,
+            stock = 3,
+            imageUrl = "/img/imageDeFond/asicsxSneakmart.webp"
         )
 
         val p2 = Produit(
             idProduit = null,
-            nom = "Chaussures Adidas",
-            marque = "Adidas",
-            description = "Chaussures légères pour la course",
-            prix = 89.99f,
-            stock = 20
+            nom = "Air Jordan 1 Retro High OG",
+            marque = "Jordan 1",
+            description = "Retro High OG",
+            prix = 199.99f,
+            stock = 20,
+            imageUrl = "/img/imageDeFond/jordanVert.jpg"
+
         )
 
-        produitDAO.saveAll(listOf(p1, p2))
+        val p3 = Produit(
+            idProduit = null,
+            nom = "Luis Vuitton Skate",
+            marque = "Luis Vuitton",
+            description = "Runnin de luxe",
+            prix = 1999.99f,
+            stock = 40,
+            imageUrl = "/img/imageDeFond/LvSkate.webp"
 
 
-        // === IMAGES ===
-        val img1 = Image(
-            idImage = null,
-            chemin = "images/tshirt_noir.jpg",
-            principale = true
+        )
+        val p4 = Produit(
+            idProduit = null,
+            nom = "timberland ice",
+            marque = "timberland x ice studio",
+            description = "Collaboration timberland x ice studio",
+            prix = 1999.99f,
+            stock = 0,
+            imageUrl ="/img/imageDeFond/tim.jpg"
+
+
         )
 
-        val img2 = Image(
-            idImage = null,
-            chemin = "images/running.jpg",
-            principale = true
-        )
 
-        imageDAO.saveAll(listOf(img1, img2))
+        produitDAO.saveAll(listOf(p1, p2, p3, p4))
+
 
 
         // === AVIS ===

@@ -44,4 +44,23 @@ class ProduitsController(
 
         return "PagesVisiteur/showProduit"  // --> pages visiteur
     }
+    @GetMapping("/")
+    fun index(model: Model): String {
+
+        // On récupère tous les produits dans l'ordre d'insertion
+        val produits = produitDAO.findAll()
+
+        // On récupère les 4 premiers dans l'ordre
+        val top4 = produits.take(4)
+
+        // On les envoie à Thymeleaf
+        model.addAttribute("p1", top4.getOrNull(0))
+        model.addAttribute("p2", top4.getOrNull(1))
+        model.addAttribute("p3", top4.getOrNull(2))
+        model.addAttribute("p4", top4.getOrNull(3))
+
+        return "index"
+    }
+
+
 }

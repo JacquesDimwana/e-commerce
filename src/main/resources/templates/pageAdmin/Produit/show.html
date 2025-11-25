@@ -16,24 +16,16 @@
     <div class="card shadow-sm">
         <div class="card-body">
 
+            <!-- IMAGE -->
+            <div class="text-center mb-3">
+                <img th:src="${produit.imageUrl}" alt="Image produit"
+                     class="img-fluid rounded" style="max-width:250px;">
+            </div>
+
             <h3 th:text="${produit.nom}"></h3>
             <h5 class="text-muted">
                 Marque : <span th:text="${produit.marque}"></span>
             </h5>
 
-            <p class="mt-3">
-                <strong>Description :</strong><br>
+            <p class="mt-3"><strong>Description :</strong><br>
                 <span th:text="${produit.description}"></span>
-            </p>
-
-            <p><strong>Prix :</strong> <span th:text="${produit.prix}"></span> €</p>
-
-            <p><strong>Stock :</strong> <span th:text="${produit.stock}"></span></p>
-
-            <a href="/admin/produits/list" class="btn btn-primary mt-3">Retour</a>
-        </div>
-    </div>
-
-</div>
-</body>
-</html>

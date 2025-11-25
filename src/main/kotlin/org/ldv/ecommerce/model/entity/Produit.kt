@@ -22,5 +22,9 @@ class Produit(
     var prix: Float,
 
     @Column(nullable = false)
-    var stock: Int
+    var stock: Int,
+
+    @Column(nullable = true)
+    var imageUrl: String? = "/img/default-product.png"
+
 )

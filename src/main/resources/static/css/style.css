@@ -84,16 +84,32 @@ body.snk-body {
     font-weight: 600;
 }
 
+.bouton-hero-outline:hover  {
+    background: rgba(112, 72, 47, 0.85);       /* Couleur un peu plus foncée au survol */
+    cursor: pointer;           /* Change le curseur pour indiquer que c'est cliquable */
+}
+
+.bouton-hero-outline {
+    background: rgba(117, 69, 69, 0.36);       /* Couleur de fond du bouton (marron brun) */
+    color: black;              /* Couleur du texte en blanc */
+    font-weight: 700;          /* Texte en gras (700 = bold) */
+    padding: 12px 20px;        /* Espace interne du bouton : 12px en haut/bas, 20px gauche/droite */
+    border-radius: 12px;       /* Bords arrondis du bouton */
+    border: none;              /* Retire la bordure par défaut */
+    transition: 0.25s;         /* Durée des animations (ex : hover) */
+}
+
 /* Bouton principal du hero */
 .bouton-hero {
-    background: #8b5d3b;           /* Marron brun */
-    color: white;
-    font-weight: 700;
-    padding: 12px 20px;
-    border-radius: 12px;
-    border: none;
-    transition: 0.25s;             /* Animations douces */
+    background: #8b5d3b;       /* Couleur de fond du bouton (marron brun) */
+    color: white;              /* Couleur du texte en blanc */
+    font-weight: 700;          /* Texte en gras (700 = bold) */
+    padding: 12px 20px;        /* Espace interne du bouton : 12px en haut/bas, 20px gauche/droite */
+    border-radius: 12px;       /* Bords arrondis du bouton */
+    border: none;              /* Retire la bordure par défaut */
+    transition: 0.25s;         /* Durée des animations (ex : hover) */
 }
+
 
 /* Hover du bouton */
 .bouton-hero:hover {
@@ -123,6 +139,8 @@ body.snk-body {
 /* ========================================================================= */
 /* ===========================   BANDE SOUS HERO   ========================= */
 /* ========================================================================= */
+
+
 
 /*bouton panier*/
 .snk-btn-secondary {

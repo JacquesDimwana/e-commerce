@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
+
+<!--
+    Fragment "content" = zone du contenu qui sera injectée
+    dans ton layout base.html
+-->
+<div th:fragment="content">
+
+    <section class="container py-5">
+
+        <!--
+            Lien retour vers la page des produits.
+            Simple lien HTML, pas besoin de Thymeleaf ici.
+        -->
+        <a href="/produits" class="snk-link-small mb-3 d-inline-block">
+            ← Retour aux produits
+        </a>
+
+        <div class="row g-5">
+
+            <!-- ================================
+                 COLONNE GAUCHE → IMAGE PRINCIPALE
+                 ================================ -->
+            <div class="col-md-6 text-center">
+
+                <!--
+                    Affiche l’image du produit.
+                    produit.imageUrl vient de la BDD.
+                    IMPORTANT :
+                    La valeur doit ressembler à : /img/imageDeFond/nom.webp
+                -->
+                <img th:src="${produit.imageUrl}"
+                     alt="Image du produit"
+                     class="img-fluid rounded shadow">
+            </div>
+
+            <!-- ================================
+                 COLONNE DROITE → INFORMATIONS
+                 ================================ -->
+            <div class="col-md-6">
+
+                <!-- NOM DU PRODUIT -->
+                <h1 class="snk-product-title"
+                    th:text="${produit.nom}">
+                    Nom du produit
+                </h1>
+
+                <!-- MARQUE -->
+                <p class="text-muted">
+                    Marque :
+                    <strong th:text="${produit.marque}"></strong>
+                </p>
+
+                <!-- PRIX -->
+                <p class="fs-3 fw-bold snk-product-price"
+                   th:text="${produit.prix + '€'}">
+                    0€
+                </p>
+
+                <!-- BADGE STOCK DISPONIBLE / INDISPONIBLE -->
+                <div class="my-3">
+
+                    <!--
+                        Si stock > 0 → badge vert
+                    -->
+                    <span th:if="${produit.stock > 0}"
+                          class="badge bg-success px-3 py-2">
+                        En stock
+                    </span>
+
+                    <!--
+                        Si stock == 0 → badge rouge
+                    -->
+                    <span th:if="${produit.stock == 0}"
+                          class="badge bg-danger px-3 py-2">
+                        Indisponible
+                    </span>
+                </div>
+
+                <!-- DESCRIPTION DU PRODUIT -->
+                <p class="snk-product-description"
+                   th:text="${produit.description}">
+                    Description du produit...
+                </p>
+
+                <!-- SELECTEUR DE TAILLES -->
+                <div class="my-4">
+
+                    <!-- Label simple -->
+                    <label class="form-label">Tailles disponibles</label>
+
+                    <!--
+                        Menu déroulant.
+                        Pour l'instant les tailles sont en dur (38 à 43).
+                        Plus tard, tu pourras gérer des tailles dynamiques.
+                    -->
+                    <select class="form-select w-50">
+                        <option>38</option>
+                        <option>39</option>
+                        <option>40</option>
+                        <option>41</option>
+                        <option>42</option>
+                        <option>43</option>
+                    </select>
+
+                </div>
+
+                <!-- BOUTONS D'ACTION -->
+                <!--
+                    Si le produit est en stock → bouton actif
+                -->
+                <button class="btn snk-btn-secondary w-100"
+                        th:if="${produit.stock > 0}">
+                    Ajouter au panier
+                </button>
+
+                <!--
+                    Si produit en rupture → bouton désactivé
+                -->
+                <button class="btn snk-btn-secondary w-100 disabled"
+                        th:if="${produit.stock == 0}">
+                    Indisponible
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</html>

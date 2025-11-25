@@ -1,10 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+<html th:replace="base :: html" xmlns:th="http://www.thymeleaf.org">
 
-</body>
+<div th:fragment="content">
+
+    <section class="container py-5">
+
+        <h2 class="snk-section-title mb-4">Nos produits</h2>
+
+        <!-- =========================
+             FILTRES
+        ========================== -->
+        <form method="get" class="row g-3 mb-4">
+
+            <!-- Filtre marque -->
+            <div class="col-md-3">
+                <input type="text" name="marque" class="form-control"
+                       placeholder="Marque (Nike, Adidas...)"
+                       th:value="${param.marque}">
+            </div>
+
+            <!-- Prix minimum -->
+            <div class="col-md-2">
+                <input type="number" name="min" class="form-control"
+                       placeholder="Prix min"
+                       th:value="${param.min}">
+            </div>
+
+            <!-- Prix maximum -->
+            <div class="col-md-2">
+                <input type="number" name="max" class="form-control"
+                       placeholder="Prix max"
+                       th:value="${param.max}">
+            </div>
+
+            <!-- Tri -->
+            <div class="col-md-3">
+                <select name="tri" class="form-select">
+                    <option value="">Trier par…</option>
+                    <option value="prix_asc">Prix croissant</option>
+                    <option value="prix_desc">Prix décroissant</option>
+                    <option value="nom_asc">Nom A → Z</option>
+                    <option value="nom_desc">Nom Z → A</option>
+                </select>
+            </div>
+
+            <!-- Bouton -->
+            <div class="col-md-2">
+                <button class="btn snk-btn-secondary w-100">Filtrer</button>
+            </div>
+
+        </form>
+
+
+        <!-- =========================
+             LISTE DES PRODUITS
+        ========================== -->
+        <div class="row gy-4">
+
+            <!-- BOUCLE PRODUITS
+                 Chaque "produit" vient du controller :
+                 model.addAttribute("produits", produits)
+            -->
+            <div class="col-6 col-md-3"
+                 th:each="produit : ${produits}">
+
+                <article class="snk-product-card">
+
+                    <!-- IMAGE DU PRODUIT
+                    -->
+
+                    <div class="snk-product-img">
+                        <img th:src="${produit.imageUrl}"
+                             alt="Image du produit"
+                             class="img-fluid">
+                    </div>
+
+                    <!-- NOM -->
+                    <h5 class="snk-product-name"
+                        th:text="${produit.nom}">
+                        Nom du produit
+                    </h5>
+
+                    <!-- PRIX -->
+                    <p class="snk-product-price"
+                       th:text="${produit.prix + '€'}">
+                        0€
+                    </p>
+
+                    <!-- LIEN VERS PAGE DÉTAIL -->
+                    <a th:href="@{'/produits/' + ${produit.idProduit}}"
+                       class="btn snk-btn-secondary w-100">
+                        Voir le produit
+                    </a>
+
+                </article>
+
+            </div>
+            <!-- FIN BOUCLE -->
+
+        </div>
+
+        <!-- Message si aucun produit -->
+        <p class="mt-4 text-center text-muted"
+           th:if="${#lists.isEmpty(produits)}">
+            Aucun produit ne correspond à votre recherche.
+        </p>
+
+    </section>
+
+</div>
+
 </html>
